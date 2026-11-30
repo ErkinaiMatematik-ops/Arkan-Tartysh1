@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tug of War: Kyrgyz Language</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <button class="btn" onclick="location.reload()">← Home</button>
+  <div class="title">TUG OF WAR: KYRGYZ LANGUAGE</div>
+  <button class="btn icon" title="Costume">👕</button>
+  <button class="btn icon" id="btnSfx" onclick="toggleSfx()" title="Sound">🔊</button>
+  <button class="btn icon" onclick="openMusic()" title="Music">🎵</button>
+  <button class="btn icon" onclick="toggleFull()" title="Fullscreen">⛶</button>
+</header>
+
+<div class="ropebar">
+  <div class="tag t1"><span class="emblem"></span>Team 1</div>
+  <div class="track">
+    <div class="mark" style="left:25%"></div>
+    <div class="mark" style="left:75%"></div>
+    <div class="flag" id="flag"></div>
+  </div>
+  <div class="tag t2">Team 2<span class="emblem"></span></div>
+</div>
+
+<main>
+  <section class="panel">
+    <div class="phead t1">
+      <span class="emblem big"></span>
+      <div>
+        <h2>Team 1</h2>
+        <small>Kyrgyz · girls &amp; boys</small>
+      </div>
+      <div class="faces" id="faces1"></div>
+    </div>
+    <div class="qbox">
+      <div class="qnum" id="n1"></div>
+      <div class="q" id="q1"></div>
+      <div class="opts" id="o1"></div>
+      <div class="fb" id="fb1"></div>
+    </div>
+  </section>
+
+  <section class="stage">
+    <canvas id="c"></canvas>
+  </section>
+
+  <section class="panel">
+    <div class="phead t2">
+      <span class="emblem big"></span>
+      <div>
+        <h2>Team 2</h2>
+        <small>Kyrgyz · girls &amp; boys</small>
+      </div>
+      <div class="faces" id="faces2"></div>
+    </div>
+    <div class="qbox">
+      <div class="qnum" id="n2"></div>
+      <div class="q" id="q2"></div>
+      <div class="opts" id="o2"></div>
+      <div class="fb" id="fb2"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Окно музыки -->
+<div class="modal" id="musicModal">
+  <div class="card music-card">
+    <div class="mhead">
+      <div class="micon">🎵</div>
+      <div>
+        <h3>Background music</h3>
+        <p>Write a name, the music is created and plays by itself.</p>
+      </div>
+      <button class="x" onclick="closeMusic()">✕</button>
+    </div>
+
+    <label class="radio">
+      <input type="radio" name="mus" value="name">
+      <span>Music by name</span>
+    </label>
+    <div class="namebox">
+      <input id="songName" type="text" maxlength="40" value="Кыргызстан" placeholder="Ырдын аты же сөз жазыңыз" onkeydown="if(event.key==='Enter')playFromName()">
+      <button onclick="playFromName()">▶ Play</button>
+    </div>
+
+    <label class="radio">
+      <input type="radio" name="mus" value="file">
+      <span>Own file (mp3)</span>
+    </label>
+    <input type="file" id="fileIn" accept="audio/*" class="file">
+
+    <div class="vol">
+      <span>Volume</span>
+      <input type="range" id="vol" min="0" max="100" value="60" oninput="setVolume(this.value)">
+      <b id="volVal">60</b>
+    </div>
+    <button class="done" onclick="closeMusic()">Done</button>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="win-card">
+    <svg class="trophy" viewBox="0 0 64 64" width="64" height="64">
+      <path d="M16 6h32v14a16 16 0 0 1-32 0z" fill="#fbbf24"/>
+      <path d="M16 10H6v6a10 10 0 0 0 10 10M48 10h10v6a10 10 0 0 1-10 10" fill="none" stroke="#fbbf24" stroke-width="3"/>
+      <rect x="28" y="36" width="8" height="12" fill="#fbbf24"/>
+      <rect x="18" y="48" width="28" height="7" rx="2" fill="#f59e0b"/>
+    </svg>
+    <div class="win-kicker">VICTORY!</div>
+    <div class="win-team"><span class="emblem big"></span><span id="winText">Team 2</span></div>
+    <div class="win-sub">Victory! Congratulations!</div>
+    <button class="play-again" onclick="resetGame()">PLAY AGAIN</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
